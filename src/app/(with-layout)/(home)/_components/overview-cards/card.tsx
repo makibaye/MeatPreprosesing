@@ -15,39 +15,29 @@ export function OverviewCard({ label, data, Icon }: PropsType) {
   const isDecreasing = data.growthRate < 0;
 
   return (
-    <div className="rounded-[10px] bg-white p-6 shadow-1 dark:bg-gray-dark">
-      <Icon />
-
-      <div className="mt-6 flex items-end justify-between">
-        <dl>
-          <dt className="mb-1.5 text-heading-6 font-bold text-dark dark:text-white">
-            {data.value}
-          </dt>
-
-          <dd className="text-sm font-medium text-dark-6">{label}</dd>
-        </dl>
-
-        <dl
+    <div className="rounded-[10px] bg-white p-4 shadow-1 dark:bg-gray-dark flex items-center justify-between gap-4">
+      <div className="flex flex-col">
+        <span className="text-xs font-semibold text-dark-6 uppercase tracking-wider">
+          {label}
+        </span>
+        <span className="text-xl font-bold text-dark dark:text-white leading-tight mt-1">
+          {data.value}
+        </span>
+        <span
           className={cn(
-            "text-sm font-medium",
+            "text-xs font-semibold flex items-center gap-1 mt-1.5",
             isDecreasing ? "text-red" : "text-green",
           )}
         >
-          <dt className="flex items-center gap-1.5">
-            {data.growthRate}%
-            {isDecreasing ? (
-              <ArrowDownIcon aria-hidden />
-            ) : (
-              <ArrowUpIcon aria-hidden />
-            )}
-          </dt>
-
-          <dd className="sr-only">
-            {label} {isDecreasing ? "Decreased" : "Increased"} by{" "}
-            {data.growthRate}%
-          </dd>
-        </dl>
+          {data.growthRate}%
+          {isDecreasing ? (
+            <ArrowDownIcon aria-hidden className="w-3 h-3" />
+          ) : (
+            <ArrowUpIcon aria-hidden className="w-3 h-3" />
+          )}
+        </span>
       </div>
+      <Icon className="shrink-0" />
     </div>
   );
 }

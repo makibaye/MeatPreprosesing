@@ -1,23 +1,23 @@
 export async function getOverviewData() {
   // Fake delay
-  await new Promise((resolve) => setTimeout(resolve, 2000));
+  await new Promise((resolve) => setTimeout(resolve, 500));
 
   return {
-    views: {
-      value: 3456,
-      growthRate: 0.43,
+    totalCattle: {
+      value: 1248,
+      growthRate: 12.0,
     },
-    profit: {
-      value: 4220,
-      growthRate: 4.35,
+    withdrawalHolds: {
+      value: 14,
+      growthRate: -8.0,
     },
-    products: {
-      value: 3456,
-      growthRate: 2.59,
+    coldRoomLots: {
+      value: 38,
+      growthRate: 4.2,
     },
-    users: {
-      value: 3456,
-      growthRate: -0.95,
+    qcFailures: {
+      value: 2,
+      growthRate: -50.0,
     },
   };
 }

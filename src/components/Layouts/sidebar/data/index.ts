@@ -1,94 +1,120 @@
 import * as Icons from "../icons";
 
-export const NAV_DATA = [
+export interface SidebarSubItem {
+  title: string;
+  url: string;
+}
+
+export interface SidebarItem {
+  title: string;
+  url?: string;
+  icon: any;
+  items: SidebarSubItem[];
+}
+
+export interface SidebarSection {
+  label: string;
+  items: SidebarItem[];
+}
+
+export const NAV_DATA: SidebarSection[] = [
   {
-    label: "MAIN MENU",
+    label: "OPERATIONS",
     items: [
       {
-        title: "Dashboard",
+        title: "Overview Dashboard",
+        url: "/",
         icon: Icons.HomeIcon,
-        items: [
-          {
-            title: "eCommerce",
-            url: "/",
-          },
-        ],
-      },
-      {
-        title: "Calendar",
-        url: "/calendar",
-        icon: Icons.Calendar,
         items: [],
       },
       {
-        title: "Profile",
-        url: "/profile",
+        title: "Cattle Profile",
+        url: "/animals",
         icon: Icons.User,
-        items: [],
-      },
-      {
-        title: "Forms",
-        icon: Icons.Alphabet,
         items: [
           {
-            title: "Form Elements",
-            url: "/forms/form-elements",
+            title: "Herd Registry",
+            url: "/animals/registry",
           },
           {
-            title: "Form Layout",
-            url: "/forms/form-layout",
+            title: "Growth Logs (ADG)",
+            url: "/animals/growth",
           },
         ],
       },
       {
-        title: "Tables",
-        url: "/tables",
+        title: "Medication & Health",
+        url: "/health",
+        icon: Icons.Calendar,
+        items: [
+          {
+            title: "Treatment Logs",
+            url: "/health/treatments",
+          },
+          {
+            title: "Withdrawal Holds",
+            url: "/health/withdrawals",
+          },
+        ],
+      },
+      {
+        title: "Processing",
+        url: "/slaughter",
         icon: Icons.Table,
         items: [
           {
-            title: "Tables",
-            url: "/tables",
+            title: "Slaughter Schedule",
+            url: "/slaughter/schedule",
           },
-        ],
-      },
-      {
-        title: "Pages",
-        icon: Icons.Alphabet,
-        items: [
           {
-            title: "Settings",
-            url: "/pages/settings",
+            title: "Yield Calculator",
+            url: "/slaughter/yield",
           },
         ],
       },
     ],
   },
   {
-    label: "OTHERS",
+    label: "QUALITY & LOGISTICS",
     items: [
       {
-        title: "Charts",
-        icon: Icons.PieChart,
+        title: "Quality Control",
+        url: "/qc",
+        icon: Icons.FourCircle,
         items: [
           {
-            title: "Basic Chart",
-            url: "/charts/basic-chart",
+            title: "Carcass Grading",
+            url: "/qc/grading",
+          },
+          {
+            title: "Cold Chain Telemetry",
+            url: "/qc/cold-chain",
           },
         ],
       },
       {
-        title: "UI Elements",
-        icon: Icons.FourCircle,
-        items: [
-          {
-            title: "Alerts",
-            url: "/ui-elements/alerts",
-          },
-          {
-            title: "Buttons",
-            url: "/ui-elements/buttons",
-          },
-        ],
+        title: "Traceability",
+        url: "/traceability",
+        icon: Icons.Alphabet,
+        items: [],
+      },
+      {
+        title: "Inventory & Warehouse",
+        url: "/inventory",
+        icon: Icons.Table,
+        items: [],
+      },
+      {
+        title: "Distribution & Sales",
+        url: "/sales",
+        icon: Icons.PieChart,
+        items: [],
+      },
+      {
+        title: "Compliance & Audits",
+        url: "/compliance",
+        icon: Icons.Alphabet,
+        items: [],
       },
     ],
   },
