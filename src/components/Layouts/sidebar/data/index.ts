@@ -22,7 +22,7 @@ export const NAV_DATA: SidebarSection[] = [
     label: "OPERATIONS",
     items: [
       {
-        title: "Overview Dashboard",
+        title: "Dashboard",
         url: "/",
         icon: Icons.HomeIcon,
         items: [],
@@ -71,6 +71,12 @@ export const NAV_DATA: SidebarSection[] = [
             url: "/slaughter/yield",
           },
         ],
+      },
+      {
+        title: "Staff Management",
+        url: "/team",
+        icon: Icons.User,
+        items: [],
       },
     ],
   },
