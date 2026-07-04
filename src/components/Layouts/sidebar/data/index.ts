@@ -124,4 +124,27 @@ export const NAV_DATA: SidebarSection[] = [
       },
     ],
   },
+  {
+    label: "SYSTEM",
+    items: [
+      {
+        title: "Settings",
+        icon: Icons.Settings,
+        items: [
+          {
+            title: "Users",
+            url: "/settings/users",
+          },
+          {
+            title: "Roles",
+            url: "/settings/roles",
+          },
+          {
+            title: "Permissions",
+            url: "/settings/permissions",
+          },
+        ],
+      },
+    ],
+  },
 ];

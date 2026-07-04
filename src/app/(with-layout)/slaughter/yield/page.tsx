@@ -103,7 +103,7 @@ export default function YieldCalculatorPage() {
   };
 
   const handleSaveRecord = () => {
-    if (dressingPercentage === null || chuckYield === null) {
+    if (dressingPercentage === null || chuckYield === null || ribYield === null || loinYield === null || roundYield === null) {
       alert("Please calculate yields first.");
       return;
     }

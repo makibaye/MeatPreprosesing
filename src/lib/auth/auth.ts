@@ -2,6 +2,8 @@ import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { db } from "../db";
 
+import { authorizationPlugins } from "./modules/authorization";
+
 if (!process.env.BETTER_AUTH_SECRET) {
   throw new Error("BETTER_AUTH_SECRET is not set.");
 }
@@ -40,7 +42,7 @@ export const auth = betterAuth({
     provider: "postgresql",
   }),
 
-  // plugins: [...authorizationPlugins],
+  plugins: [...authorizationPlugins],
 
   session: {
     cookieCache: {

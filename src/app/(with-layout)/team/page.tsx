@@ -1,7 +1,9 @@
 "use client";
 
+import { authClient } from "@/lib/auth/auth-client";
 import Breadcrumb from "@/components/Breadcrumbs/Breadcrumb";
 import { useState, useEffect } from "react";
+import { toast } from "sonner";
 
 interface Staff {
   id: string;
@@ -18,15 +20,45 @@ export default function StaffManagementPage() {
   const [staffList, setStaffList] = useState<Staff[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [loading, setLoading] = useState(false);
 
   // Form states
   const [name, setName] = useState("");
   const [role, setRole] = useState("Veterinarian");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [password, setPassword] = useState("");
 
-  // Load from localStorage on mount
-  useEffect(() => {
+  // Load from database (via authClient.admin) on mount
+  const fetchStaff = async () => {
+    try {
+      const response = await authClient.admin.listUsers({
+        query: {
+          limit: 100,
+        },
+      });
+
+      if (response && response.data && response.data.users) {
+        const users = response.data.users;
+        const formatted: Staff[] = users.map((u: any) => ({
+          id: u.id,
+          name: u.name || "",
+          role: u.role || "viewer",
+          email: u.email,
+          phone: String(u.phoneNumber || ""),
+          status: u.banned ? "Suspended" : "Active",
+        }));
+        setStaffList(formatted);
+      } else {
+        loadLocalStorageFallback();
+      }
+    } catch (e) {
+      console.warn("Failed to load users from DB, falling back to localStorage:", e);
+      loadLocalStorageFallback();
+    }
+  };
+
+  const loadLocalStorageFallback = () => {
     const saved = localStorage.getItem("system_staff");
     if (saved) {
       try {
@@ -34,48 +66,92 @@ export default function StaffManagementPage() {
       } catch (e) {
         console.error(e);
       }
-    } else {
-      setStaffList([]);
-      localStorage.setItem("system_staff", JSON.stringify([]));
     }
+  };
+
+  useEffect(() => {
+    fetchStaff();
   }, []);
 
-  const handleRegister = (e: React.FormEvent) => {
+  const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg("");
+    setLoading(true);
 
-    if (!name || !role || !email || !phone) {
+    if (!name || !role || !email || !phone || !password) {
       setErrorMsg("All fields are required.");
+      setLoading(false);
       return;
     }
 
-    const newId = `STF-00${staffList.length + 1}`;
-    const newStaff: Staff = {
-      id: newId,
-      name,
-      role,
-      email,
-      phone,
-      status: "Active",
-    };
+    try {
+      // 1. Create user in authentication system via Better Auth Admin API
+      const result = await authClient.admin.createUser({
+        email,
+        password,
+        name,
+        role: (role.toLowerCase() === "admin" ? "admin" : "editor") as any,
+        // Pass phone as custom user additional fields if needed
+      });
 
-    const updated = [newStaff, ...staffList];
-    setStaffList(updated);
-    localStorage.setItem("system_staff", JSON.stringify(updated));
+      if (result.error) {
+        throw new Error(result.error.message);
+      }
 
-    // Reset form
-    setName("");
-    setRole("Veterinarian");
-    setEmail("");
-    setPhone("");
-    setIsModalOpen(false);
-  };
+      toast.success("Staff user created successfully in DB");
+      fetchStaff();
 
-  const handleDelete = (id: string) => {
-    if (confirm("Are you sure you want to remove this staff member?")) {
-      const updated = staffList.filter((s) => s.id !== id);
+      // Reset form
+      setName("");
+      setRole("Veterinarian");
+      setEmail("");
+      setPhone("");
+      setPassword("");
+      setIsModalOpen(false);
+    } catch (err: any) {
+      console.error(err);
+      toast.warning("DB user creation failed/unauthorized. Falling back to local storage record.");
+
+      // Local storage fallback creation
+      const newId = `STF-00${staffList.length + 1}`;
+      const newStaff: Staff = {
+        id: newId,
+        name,
+        role,
+        email,
+        phone,
+        status: "Active",
+      };
+
+      const updated = [newStaff, ...staffList];
       setStaffList(updated);
       localStorage.setItem("system_staff", JSON.stringify(updated));
+      setIsModalOpen(false);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDelete = async (id: string) => {
+    if (confirm("Are you sure you want to remove this staff member?")) {
+      try {
+        // Try deleting from DB
+        const result = await authClient.admin.removeUser({
+          userId: id,
+        });
+
+        if (result.error) {
+          throw new Error(result.error.message);
+        }
+
+        toast.success("User deleted from DB");
+        fetchStaff();
+      } catch (err) {
+        console.warn("DB user deletion failed. Removing from local storage.", err);
+        const updated = staffList.filter((s) => s.id !== id);
+        setStaffList(updated);
+        localStorage.setItem("system_staff", JSON.stringify(updated));
+      }
     }
   };
 
@@ -226,6 +302,21 @@ export default function StaffManagementPage() {
                   placeholder="e.g. +1 (555) 019-2834"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
+                  className="w-full rounded-[7px] border-[1.5px] border-stroke bg-transparent px-3 py-2 text-sm text-dark outline-none transition focus:border-primary dark:border-dark-3 dark:text-white"
+                />
+              </div>
+
+              {/* Password */}
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold uppercase text-dark dark:text-white">
+                  Temporary Password <span className="text-red">*</span>
+                </label>
+                <input
+                  type="password"
+                  required
+                  placeholder="At least 8 characters"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
                   className="w-full rounded-[7px] border-[1.5px] border-stroke bg-transparent px-3 py-2 text-sm text-dark outline-none transition focus:border-primary dark:border-dark-3 dark:text-white"
                 />
               </div>

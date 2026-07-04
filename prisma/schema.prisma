@@ -17,6 +17,10 @@ model User {
   updatedAt     DateTime  @updatedAt @map("updated_at")
   phoneNumber   Int?      @map("phone_number")
   bio           String?
+  role          String?
+  banned        Boolean?
+  banReason     String?
+  banExpires    DateTime?
   sessions      Session[]
   accounts      Account[]
 
