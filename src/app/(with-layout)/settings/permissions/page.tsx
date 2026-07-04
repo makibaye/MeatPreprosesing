@@ -87,36 +87,83 @@ export default function PermissionsPage() {
             <table className="w-full table-auto">
               <thead>
                 <tr className="bg-gray-2 text-left dark:bg-dark-2">
-                  <th className="py-4 px-4 font-medium text-dark dark:text-white">Resource</th>
-                  <th className="py-4 px-4 font-medium text-dark dark:text-white text-center">Viewer</th>
-                  <th className="py-4 px-4 font-medium text-dark dark:text-white text-center">Editor</th>
-                  <th className="py-4 px-4 font-medium text-dark dark:text-white text-center">Admin</th>
+                  <th className="py-4 px-4 font-medium text-dark dark:text-white">Role</th>
+                  <th className="py-4 px-4 font-medium text-dark dark:text-white text-center">User Profile</th>
+                  <th className="py-4 px-4 font-medium text-dark dark:text-white text-center">Operational Content</th>
+                  <th className="py-4 px-4 font-medium text-dark dark:text-white text-center">Settings</th>
+                  <th className="py-4 px-4 font-medium text-dark dark:text-white text-center">Admin Panel</th>
                 </tr>
               </thead>
               <tbody>
                 <tr className="border-b border-stroke dark:border-dark-3">
-                  <td className="py-4 px-4 font-mono font-semibold text-dark dark:text-white">user</td>
-                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 font-mono text-xs">read</td>
-                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 font-mono text-xs">read, update:own</td>
-                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 font-mono text-xs">read, update:own, update:any, delete</td>
+                  <td className="py-4 px-4 font-semibold text-dark dark:text-white capitalize">admin</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 font-mono text-xs">read, create, update:own, update:any, delete</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 font-mono text-xs">read, create, update, delete</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 font-mono text-xs">read, create, update, delete</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 font-mono text-xs">read, create, update, delete, access</td>
                 </tr>
                 <tr className="border-b border-stroke dark:border-dark-3">
-                  <td className="py-4 px-4 font-mono font-semibold text-dark dark:text-white">content</td>
+                  <td className="py-4 px-4 font-semibold text-dark dark:text-white capitalize">farm-manager</td>
                   <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 font-mono text-xs">read</td>
                   <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 font-mono text-xs">read, create, update</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 text-sm">—</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 text-sm">—</td>
+                </tr>
+                <tr className="border-b border-stroke dark:border-dark-3">
+                  <td className="py-4 px-4 font-semibold text-dark dark:text-white capitalize">veterinarian</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 font-mono text-xs">read</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 font-mono text-xs">read, create, update</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 text-sm">—</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 text-sm">—</td>
+                </tr>
+                <tr className="border-b border-stroke dark:border-dark-3">
+                  <td className="py-4 px-4 font-semibold text-dark dark:text-white capitalize">plant-manager</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 font-mono text-xs">read</td>
                   <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 font-mono text-xs">read, create, update, delete</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 text-sm">—</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 text-sm">—</td>
                 </tr>
                 <tr className="border-b border-stroke dark:border-dark-3">
-                  <td className="py-4 px-4 font-mono font-semibold text-dark dark:text-white">settings</td>
+                  <td className="py-4 px-4 font-semibold text-dark dark:text-white capitalize">qc-inspector</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 font-mono text-xs">read</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 font-mono text-xs">read, create, update</td>
                   <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 text-sm">—</td>
                   <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 text-sm">—</td>
-                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 font-mono text-xs">read, update</td>
                 </tr>
                 <tr className="border-b border-stroke dark:border-dark-3">
-                  <td className="py-4 px-4 font-mono font-semibold text-dark dark:text-white">adminPanel</td>
+                  <td className="py-4 px-4 font-semibold text-dark dark:text-white capitalize">warehouse-manager</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 font-mono text-xs">read</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 font-mono text-xs">read, create, update</td>
                   <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 text-sm">—</td>
                   <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 text-sm">—</td>
-                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 font-mono text-xs">access</td>
+                </tr>
+                <tr className="border-b border-stroke dark:border-dark-3">
+                  <td className="py-4 px-4 font-semibold text-dark dark:text-white capitalize">sales-officer</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 font-mono text-xs">read</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 font-mono text-xs">read, create, update</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 text-sm">—</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 text-sm">—</td>
+                </tr>
+                <tr className="border-b border-stroke dark:border-dark-3">
+                  <td className="py-4 px-4 font-semibold text-dark dark:text-white capitalize">compliance-officer</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 font-mono text-xs">read</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 font-mono text-xs">read, create, update</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 font-mono text-xs">read</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 text-sm">—</td>
+                </tr>
+                <tr className="border-b border-stroke dark:border-dark-3">
+                  <td className="py-4 px-4 font-semibold text-dark dark:text-white capitalize">editor</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 font-mono text-xs">read, update:own</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 font-mono text-xs">read, create, update</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 text-sm">—</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 text-sm">—</td>
+                </tr>
+                <tr className="border-b border-stroke dark:border-dark-3">
+                  <td className="py-4 px-4 font-semibold text-dark dark:text-white capitalize">viewer</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 font-mono text-xs">read</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 font-mono text-xs">read</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 text-sm">—</td>
+                  <td className="py-4 px-4 text-center text-dark-6 dark:text-dark-5 text-sm">—</td>
                 </tr>
               </tbody>
             </table>

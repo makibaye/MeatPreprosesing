@@ -79,7 +79,7 @@ export function PersonalInfoForm(personalInfo: UserInfo) {
 
   if (!personalInfo.email) {
     return (
-      <ShowcaseSection title="Personal Information" className="p-7!">
+      <ShowcaseSection title="Personal Information" className="!p-7">
         <div className="flex items-center justify-center py-8">
           <p className="text-gray-500">Loading...</p>
         </div>
@@ -88,7 +88,7 @@ export function PersonalInfoForm(personalInfo: UserInfo) {
   }
 
   return (
-    <ShowcaseSection title="Personal Information" className="p-7!">
+    <ShowcaseSection title="Personal Information" className="!p-7">
       <form onSubmit={handleSubmit}>
         <div className="mb-5.5 flex flex-col gap-5.5 sm:flex-row">
           <InputGroup

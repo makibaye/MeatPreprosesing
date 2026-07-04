@@ -119,7 +119,7 @@ export function UploadPhotoForm({ initialImage }: UploadPhotoFormProps) {
   }
 
   return (
-    <ShowcaseSection title="Your Photo" className="p-7!">
+    <ShowcaseSection title="Your Photo" className="!p-7">
       <form onSubmit={handleSubmit}>
         <div className="mb-4 flex items-center gap-3">
           {imageSrc ? (

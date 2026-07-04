@@ -20,15 +20,72 @@ const initialRoles: RoleItem[] = [
     name: "admin",
     description: "Full system control with read, write, update, delete permissions on all modules.",
     permissions: [
-      { resource: "user", actions: ["read", "update:own", "update:any", "delete"] },
+      { resource: "user", actions: ["read", "create", "update:own", "update:any", "delete"] },
       { resource: "content", actions: ["read", "create", "update", "delete"] },
-      { resource: "settings", actions: ["read", "update"] },
-      { resource: "adminPanel", actions: ["access"] },
+      { resource: "settings", actions: ["read", "create", "update", "delete"] },
+      { resource: "adminPanel", actions: ["read", "create", "update", "delete", "access"] },
+    ],
+  },
+  {
+    name: "farm-manager",
+    description: "Oversees farm operations, herd growth, breeding schedules, and approves logs.",
+    permissions: [
+      { resource: "user", actions: ["read"] },
+      { resource: "content", actions: ["read", "create", "update"] },
+    ],
+  },
+  {
+    name: "veterinarian",
+    description: "Records clinical observations, treatments, and regulates medicine withdrawal holds.",
+    permissions: [
+      { resource: "user", actions: ["read"] },
+      { resource: "content", actions: ["read", "create", "update"] },
+    ],
+  },
+  {
+    name: "plant-manager",
+    description: "Coordinates processing schedules, carcass yields, and manages plant operations.",
+    permissions: [
+      { resource: "user", actions: ["read"] },
+      { resource: "content", actions: ["read", "create", "update", "delete"] },
+    ],
+  },
+  {
+    name: "qc-inspector",
+    description: "Certifies carcass grading, monitors cold-chain temperature telemetry, and verifies pre-slaughter check sheets.",
+    permissions: [
+      { resource: "user", actions: ["read"] },
+      { resource: "content", actions: ["read", "create", "update"] },
+    ],
+  },
+  {
+    name: "warehouse-manager",
+    description: "Manages cold storage warehouse inventory levels, stocking, and shipments.",
+    permissions: [
+      { resource: "user", actions: ["read"] },
+      { resource: "content", actions: ["read", "create", "update"] },
+    ],
+  },
+  {
+    name: "sales-officer",
+    description: "Tracks sales orders, retail dispatch logs, customer transactions, and invoices.",
+    permissions: [
+      { resource: "user", actions: ["read"] },
+      { resource: "content", actions: ["read", "create", "update"] },
+    ],
+  },
+  {
+    name: "compliance-officer",
+    description: "Manages regulatory compliance standards, certification audits, and logs audits.",
+    permissions: [
+      { resource: "user", actions: ["read"] },
+      { resource: "content", actions: ["read", "create", "update"] },
+      { resource: "settings", actions: ["read"] },
     ],
   },
   {
     name: "editor",
-    description: "Can manage and update operational content, but restricted from system-level settings and administrator panels.",
+    description: "General staff role with standard editing access on cattle records and daily schedules.",
     permissions: [
       { resource: "user", actions: ["read", "update:own"] },
       { resource: "content", actions: ["read", "create", "update"] },
@@ -36,7 +93,7 @@ const initialRoles: RoleItem[] = [
   },
   {
     name: "viewer",
-    description: "Read-only access to view reports, cattle growth, treatments, and schedules without editing capabilities.",
+    description: "Read-only access to view daily reports and lookup traceability chains.",
     permissions: [
       { resource: "user", actions: ["read"] },
       { resource: "content", actions: ["read"] },

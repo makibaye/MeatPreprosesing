@@ -10,6 +10,7 @@ const SESSION_COOKIE_NAME =
 
 const ROLE_PROTECTED: { prefix: string; requiredRole: AppRole }[] = [
   { prefix: "/team", requiredRole: "admin" },
+  { prefix: "/settings", requiredRole: "admin" },
 ];
 
 export async function proxy(request: NextRequest) {

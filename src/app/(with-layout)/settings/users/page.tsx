@@ -167,8 +167,10 @@ export default function UserManagementPage() {
                       <span className={`inline-flex rounded-full py-1 px-3 text-xs font-semibold ${
                         user.role === "admin"
                           ? "bg-red/10 text-red"
-                          : user.role === "editor"
+                          : user.role === "editor" || user.role === "farm-manager"
                           ? "bg-primary/10 text-primary"
+                          : user.role === "veterinarian" || user.role === "qc-inspector" || user.role === "compliance-officer"
+                          ? "bg-blue/10 text-blue"
                           : "bg-success/10 text-success"
                       }`}>
                         {user.role}
@@ -260,6 +262,13 @@ export default function UserManagementPage() {
                   <option value="viewer" className="dark:bg-gray-dark">Viewer</option>
                   <option value="editor" className="dark:bg-gray-dark">Editor</option>
                   <option value="admin" className="dark:bg-gray-dark">Admin</option>
+                  <option value="farm-manager" className="dark:bg-gray-dark">Farm Manager</option>
+                  <option value="veterinarian" className="dark:bg-gray-dark">Veterinarian</option>
+                  <option value="plant-manager" className="dark:bg-gray-dark">Processing Plant Manager</option>
+                  <option value="qc-inspector" className="dark:bg-gray-dark">QC Inspector</option>
+                  <option value="warehouse-manager" className="dark:bg-gray-dark">Warehouse / Inventory Manager</option>
+                  <option value="sales-officer" className="dark:bg-gray-dark">Sales & Distribution Officer</option>
+                  <option value="compliance-officer" className="dark:bg-gray-dark">Compliance Officer</option>
                 </select>
               </div>
 
